@@ -12,7 +12,7 @@
   * { margin:0; padding:0; box-sizing:border-box; }
 
   :root {
-    /* 14 цветов с твоей палитры (слева направо) */
+    /* 14 цветов с твоей палитры */
     --c1: #024A73;
     --c2: #027B9A;
     --c3: #009FB2;
@@ -39,9 +39,7 @@
     overflow-x: hidden;
   }
 
-  h1, h2, button {
-    font-family: 'Unbounded', sans-serif;
-  }
+  h1, h2, button { font-family: 'Unbounded', sans-serif; }
 
   /* === ЗАСТАВКА === */
   #intro {
@@ -118,7 +116,7 @@
   #content {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 64px 20px 90px;
+    padding: 64px 20px 110px;
     opacity: 0;
     transform: translateY(30px);
     transition: opacity 0.8s, transform 0.8s;
@@ -126,7 +124,6 @@
   }
   #content.visible { opacity: 1; transform: translateY(0); }
 
-  /* Фон из палитры */
   #content::before {
     content: "";
     position: fixed;
@@ -165,7 +162,7 @@
     padding: 30px 32px;
     margin-bottom: 30px;
     backdrop-filter: blur(12px);
-    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    transition: border-color 0.3s, box-shadow 0.3s;
   }
   .category:nth-child(2) { border-color: rgba(167, 223, 155, 0.4); }
   .category:nth-child(3) { border-color: rgba(255, 223, 162, 0.4); }
@@ -202,7 +199,6 @@
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
   }
 
-  /* Градиенты для номеров категорий из палитры */
   .category:nth-child(2) .num { background: linear-gradient(135deg, var(--c2), var(--c4) 60%, var(--c6)); }
   .category:nth-child(3) .num { background: linear-gradient(135deg, var(--c4), var(--c6) 55%, var(--c8)); }
   .category:nth-child(4) .num { background: linear-gradient(135deg, var(--c7), var(--c9) 55%, var(--c10)); }
@@ -212,29 +208,36 @@
   /* === ТЕКСТОВЫЕ ВАРИАНТЫ === */
   .variants {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
     gap: 14px;
   }
 
   .variant {
     position: relative;
-    padding: 16px 18px;
+    padding: 14px 16px;
     border-radius: 16px;
     background: rgba(255, 247, 183, 0.06);
     border: 1px solid rgba(255, 247, 183, 0.18);
     color: var(--c8);
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 700;
     line-height: 1.35;
     cursor: pointer;
-    transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s, color 0.2s;
+    transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.3s, color 0.2s;
     user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .variant-left {
     display: flex;
     align-items: center;
     gap: 10px;
   }
 
-  .variant::before {
+  .variant-left::before {
     content: "";
     width: 8px;
     height: 8px;
@@ -244,12 +247,27 @@
     transition: transform 0.2s, background 0.2s;
   }
 
-  .category:nth-child(3) .variant::before { background: var(--c6); }
-  .category:nth-child(4) .variant::before { background: var(--c8); }
-  .category:nth-child(5) .variant::before { background: var(--c10); }
-  .category:nth-child(6) .variant::before { background: var(--c13); }
+  .category:nth-child(3) .variant-left::before { background: var(--c6); }
+  .category:nth-child(4) .variant-left::before { background: var(--c8); }
+  .category:nth-child(5) .variant-left::before { background: var(--c10); }
+  .category:nth-child(6) .variant-left::before { background: var(--c13); }
 
-  .variant:hover {
+  /* Счётчик голосов */
+  .vote-count {
+    min-width: 38px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(1, 54, 86, 0.75);
+    border: 1px solid rgba(255, 247, 183, 0.3);
+    color: var(--c8);
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-align: center;
+    flex-shrink: 0;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .variant:not(.locked):hover {
     transform: translateY(-3px);
     background: rgba(255, 247, 183, 0.14);
     border-color: var(--c9);
@@ -257,21 +275,67 @@
     color: #fff;
   }
 
-  .variant:hover::before {
+  .variant:not(.locked):hover .variant-left::before {
     transform: scale(1.4);
     background: var(--c14);
   }
 
   .variant.selected {
-    background: linear-gradient(135deg, rgba(73, 181, 172, 0.35), rgba(241, 91, 152, 0.35));
+    background: linear-gradient(135deg, rgba(73, 181, 172, 0.4), rgba(241, 91, 152, 0.4));
     border-color: var(--c8);
     color: #fff;
     box-shadow: 0 0 24px rgba(255, 223, 162, 0.45);
+    cursor: default;
   }
 
-  .variant.selected::before {
+  .variant.selected .variant-left::before {
     background: var(--c8);
     transform: scale(1.4);
+  }
+
+  .variant.selected .vote-count {
+    background: var(--c8);
+    color: var(--bg-deep);
+    border-color: var(--c8);
+  }
+
+  /* Заблокированные варианты (когда в категории уже проголосовано) */
+  .variant.locked {
+    opacity: 0.42;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .variant.locked:hover {
+    transform: none;
+    background: rgba(255, 247, 183, 0.06);
+    border-color: rgba(255, 247, 183, 0.18);
+  }
+
+  /* Всплывающее уведомление */
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%) translateY(20px);
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--c7), var(--c9));
+    color: var(--bg-deep);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    z-index: 500;
+    text-align: center;
+    max-width: 90vw;
+  }
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
   }
 </style>
 </head>
@@ -289,68 +353,146 @@
   <h1 class="page-title">🎁 Итоги года 🎁</h1>
 
   <!-- 1. Мемы -->
-  <section class="category">
+  <section class="category" data-category="mem">
     <h2><span class="num">1</span> Мемы — Мем года</h2>
     <div class="variants">
-      <div class="variant">рука-лицо.</div>
-      <div class="variant">убери "что".</div>
-      <div class="variant">пуповина.</div>
-      <div class="variant">Я ТАК И СКАЗАЛ.</div>
-      <div class="variant">Рома и Дима целуются.</div>
+      <div class="variant" data-id="mem1">
+        <span class="variant-left">рука-лицо.</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="mem2">
+        <span class="variant-left">убери "что".</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="mem3">
+        <span class="variant-left">пуповина.</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="mem4">
+        <span class="variant-left">Я ТАК И СКАЗАЛ.</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="mem5">
+        <span class="variant-left">Рома и Дима целуются.</span>
+        <span class="vote-count">0</span>
+      </div>
     </div>
   </section>
 
   <!-- 2. Конфликт -->
-  <section class="category">
+  <section class="category" data-category="conflict">
     <h2><span class="num">2</span> Конфликт года</h2>
     <div class="variants">
-      <div class="variant">"Дура" Аня, Рома.</div>
-      <div class="variant">"Падение Оптимуса".</div>
-      <div class="variant">"Подслушено" Маша, все.</div>
-      <div class="variant">"Это не смешно" Аня, Дима.</div>
-      <div class="variant">"Давай прекратим общение" Аня, Софа.</div>
+      <div class="variant" data-id="conf1">
+        <span class="variant-left">"Дура" Аня, Рома.</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="conf2">
+        <span class="variant-left">"Падение Оптимуса".</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="conf3">
+        <span class="variant-left">"Подслушено" Маша, все.</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="conf4">
+        <span class="variant-left">"Это не смешно" Аня, Дима.</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="conf5">
+        <span class="variant-left">"Давай прекратим общение" Аня, Софа.</span>
+        <span class="vote-count">0</span>
+      </div>
     </div>
   </section>
 
   <!-- 3. Слова со смыслом -->
-  <section class="category">
+  <section class="category" data-category="word">
     <h2><span class="num">3</span> Слова со смыслом — Самое тупое слово</h2>
     <div class="variants">
-      <div class="variant">Собакасусами.</div>
-      <div class="variant">Всюсь.</div>
-      <div class="variant">Шапки*.</div>
-      <div class="variant">"Соня".</div>
-      <div class="variant">Денис.</div>
+      <div class="variant" data-id="word1">
+        <span class="variant-left">Собакасусами.</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="word2">
+        <span class="variant-left">Всюсь.</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="word3">
+        <span class="variant-left">Шапки*.</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="word4">
+        <span class="variant-left">"Соня".</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="word5">
+        <span class="variant-left">Денис.</span>
+        <span class="vote-count">0</span>
+      </div>
     </div>
   </section>
 
   <!-- 4. Ночёвка -->
-  <section class="category">
+  <section class="category" data-category="sleep">
     <h2><span class="num">4</span> Ночёвка — Лучшая ночевка эвэр</h2>
     <div class="variants">
-      <div class="variant">С Алинкой.</div>
-      <div class="variant">Играли в энимал хоспитал.</div>
-      <div class="variant">"Модный приговор".</div>
-      <div class="variant">Подготовка к хэллоуни.</div>
-      <div class="variant">Все.</div>
+      <div class="variant" data-id="sleep1">
+        <span class="variant-left">С Алинкой.</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="sleep2">
+        <span class="variant-left">Играли в энимал хоспитал.</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="sleep3">
+        <span class="variant-left">"Модный приговор".</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="sleep4">
+        <span class="variant-left">Подготовка к хэллоуни.</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="sleep5">
+        <span class="variant-left">Все.</span>
+        <span class="vote-count">0</span>
+      </div>
     </div>
   </section>
 
   <!-- 5. Стримеры -->
-  <section class="category">
+  <section class="category" data-category="streamer">
     <h2><span class="num">5</span> Стримеры — Мой любимый стример</h2>
     <div class="variants">
-      <div class="variant">deep inc.</div>
-      <div class="variant">JojoHF.</div>
-      <div class="variant">Яндексишкин.</div>
-      <div class="variant">DK.</div>
-      <div class="variant">Твоя мама.</div>
+      <div class="variant" data-id="stream1">
+        <span class="variant-left">deep inc.</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="stream2">
+        <span class="variant-left">JojoHF.</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="stream3">
+        <span class="variant-left">Яндексишкин.</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="stream4">
+        <span class="variant-left">DK.</span>
+        <span class="vote-count">0</span>
+      </div>
+      <div class="variant" data-id="stream5">
+        <span class="variant-left">Твоя мама.</span>
+        <span class="vote-count">0</span>
+      </div>
     </div>
   </section>
 </main>
 
+<!-- Уведомление -->
+<div id="toast"></div>
+
 <script>
-/* ===== САЛЮТ (цвета палитры) ===== */
+/* ===== САЛЮТ ===== */
 const canvas = document.getElementById('fireworks');
 const ctx = canvas.getContext('2d');
 let particles = [];
@@ -439,12 +581,126 @@ document.getElementById('enterBtn').addEventListener('click', () => {
   window.scrollTo({ top: 0 });
 });
 
-/* ===== ВЫБОР ВАРИАНТОВ (клик подсвечивает) ===== */
-document.querySelectorAll('.variant').forEach(item => {
-  item.addEventListener('click', () => {
-    item.classList.toggle('selected');
+/* ===== ГОЛОСОВАНИЕ ===== */
+const API_BASE = 'https://api.counterapi.dev/v1/swnlastxmas2026';
+const VOTES_KEY = 'last_christmas_votes_v1';
+const COUNTS_CACHE_KEY = 'last_christmas_counts_v1';
+
+let userVotes = {};
+let countsCache = {};
+
+try { userVotes = JSON.parse(localStorage.getItem(VOTES_KEY)) || {}; } catch(e) { userVotes = {}; }
+try { countsCache = JSON.parse(localStorage.getItem(COUNTS_CACHE_KEY)) || {}; } catch(e) { countsCache = {}; }
+
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+/* Применить уже сделанный выбор в категории (блокировка остальных) */
+function applyLockedState(categoryName, chosenId) {
+  const section = document.querySelector(`.category[data-category="${categoryName}"]`);
+  if (!section) return;
+  section.querySelectorAll('.variant').forEach(v => {
+    if (v.dataset.id === chosenId) {
+      v.classList.add('selected');
+      v.classList.remove('locked');
+    } else {
+      v.classList.add('locked');
+      v.classList.remove('selected');
+    }
+  });
+}
+
+/* Загрузить текущие счётчики с сервера */
+async function loadCounts() {
+  const cards = Array.from(document.querySelectorAll('.variant'));
+
+  // Сначала показываем кэш, чтобы цифры не были пустыми
+  cards.forEach(card => {
+    const id = card.dataset.id;
+    if (countsCache[id] !== undefined) {
+      card.querySelector('.vote-count').textContent = countsCache[id];
+    }
+  });
+
+  // Затем по очереди обновляем с сервера (чтобы не ловить лимит запросов)
+  for (const card of cards) {
+    const id = card.dataset.id;
+    try {
+      const res = await fetch(`${API_BASE}/${id}?t=${Date.now()}`);
+      if (res.ok) {
+        const data = await res.json();
+        const count = data.count ?? 0;
+        card.querySelector('.vote-count').textContent = count;
+        countsCache[id] = count;
+      } else if (res.status === 404) {
+        card.querySelector('.vote-count').textContent = 0;
+        countsCache[id] = 0;
+      }
+    } catch (e) {
+      // если сети нет — остаёмся на кэше
+    }
+    await new Promise(r => setTimeout(r, 60));
+  }
+  localStorage.setItem(COUNTS_CACHE_KEY, JSON.stringify(countsCache));
+}
+
+/* Клик по варианту */
+document.querySelectorAll('.variant').forEach(card => {
+  card.addEventListener('click', async () => {
+    const section = card.closest('.category');
+    const category = section.dataset.category;
+    const id = card.dataset.id;
+
+    // Уже голосовал в этой категории?
+    if (userVotes[category]) {
+      showToast('Ты уже выбрал(а) в этой категории! Изменить нельзя 😉');
+      return;
+    }
+
+    // Сохраняем выбор и блокируем категорию
+    userVotes[category] = id;
+    localStorage.setItem(VOTES_KEY, JSON.stringify(userVotes));
+    applyLockedState(category, id);
+
+    // Оптимистично увеличиваем локально
+    const countEl = card.querySelector('.vote-count');
+    let current = parseInt(countEl.textContent, 10) || 0;
+    countEl.textContent = current + 1;
+    countsCache[id] = current + 1;
+    localStorage.setItem(COUNTS_CACHE_KEY, JSON.stringify(countsCache));
+
+    showToast('Голос засчитан! ✅');
+
+    // Отправляем +1 на общий счётчик
+    try {
+      const res = await fetch(`${API_BASE}/${id}/up?t=${Date.now()}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (typeof data.count === 'number') {
+          countEl.textContent = data.count;
+          countsCache[id] = data.count;
+          localStorage.setItem(COUNTS_CACHE_KEY, JSON.stringify(countsCache));
+        }
+      }
+    } catch (e) {
+      // если не вышло — остаётся локальный +1
+    }
   });
 });
+
+/* Применяем прошлые выборы пользователя при загрузке */
+Object.entries(userVotes).forEach(([cat, id]) => {
+  applyLockedState(cat, id);
+});
+
+/* Подгружаем общие счётчики */
+loadCounts();
 </script>
 </body>
 </html>
