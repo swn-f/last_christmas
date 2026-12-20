@@ -4,47 +4,42 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>С Новым годом!</title>
-<!-- Шрифты: Unbounded для заголовков, Nunito для текста -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
 
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
 
   :root {
-    /* Палитра 1 (салют / заставка) */
-    --fw-1: #024A73;
-    --fw-2: #027B9A;
-    --fw-3: #009FB2;
-    --fw-4: #49B5AC;
-    --fw-5: #7FC99E;
-    --fw-6: #A7DF9B;
-    --fw-7: #D3F1A7;
-    --fw-8: #FFF7B7;
-    --fw-9: #FFDFA2;
-    --fw-10: #FFC28E;
-    --fw-11: #FFA479;
-    --fw-12: #FF866A;
-    --fw-13: #FF6A80;
-    --fw-14: #F15B98;
+    /* 14 цветов с твоей палитры (слева направо) */
+    --c1: #024A73;
+    --c2: #027B9A;
+    --c3: #009FB2;
+    --c4: #49B5AC;
+    --c5: #7FC99E;
+    --c6: #A7DF9B;
+    --c7: #D3F1A7;
+    --c8: #FFF7B7;
+    --c9: #FFDFA2;
+    --c10: #FFC28E;
+    --c11: #FFA479;
+    --c12: #FF866A;
+    --c13: #FF6A80;
+    --c14: #F15B98;
 
-    /* Палитра 2 (основной сайт) + #12003d вместо серого */
-    --orange-dark: #E64A00;
-    --orange: #F58216;
-    --yellow: #FDD050;
-    --cream: #FDFCE0;
-    --base: #12003d;
+    --bg-deep: #013656;
+    --bg-mid: #024A73;
   }
 
   body {
     font-family: 'Nunito', sans-serif;
-    background: var(--base);
-    color: var(--cream);
+    background: var(--bg-deep);
+    color: var(--c8);
     overflow-x: hidden;
   }
 
-  h1, h2, button, .num {
+  h1, h2, button {
     font-family: 'Unbounded', sans-serif;
   }
 
@@ -57,7 +52,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(ellipse at center, #132054 0%, #070b24 70%, #040615 100%);
+    background: radial-gradient(ellipse at center, var(--bg-mid) 0%, var(--bg-deep) 75%, #01243b 100%);
     transition: opacity 0.8s ease;
   }
   #intro.hidden { opacity: 0; pointer-events: none; }
@@ -71,14 +66,14 @@
 
   .intro-title {
     position: relative;
-    font-size: clamp(1.8rem, 6.5vw, 4.6rem);
+    font-size: clamp(1.8rem, 6.5vw, 4.5rem);
     font-weight: 900;
     line-height: 1.15;
     text-align: center;
     letter-spacing: -0.02em;
     background: linear-gradient(90deg,
-      var(--fw-8), var(--fw-10), var(--fw-12),
-      var(--fw-14), var(--fw-4), var(--fw-3), var(--fw-8)
+      var(--c4), var(--c6), var(--c8), var(--c10),
+      var(--c12), var(--c14), var(--c13), var(--c8), var(--c3), var(--c4)
     );
     background-size: 300% 100%;
     -webkit-background-clip: text;
@@ -100,14 +95,14 @@
     position: relative;
     margin-top: 42px;
     padding: 16px 46px;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    color: #0c1030;
-    background: linear-gradient(135deg, var(--fw-8), var(--fw-10));
+    color: var(--bg-deep);
+    background: linear-gradient(135deg, var(--c7), var(--c8) 50%, var(--c9));
     border: none;
     border-radius: 50px;
     cursor: pointer;
-    box-shadow: 0 0 35px rgba(255, 223, 162, 0.55);
+    box-shadow: 0 0 35px rgba(255, 223, 162, 0.5);
     opacity: 0;
     transform: translateY(20px);
     animation: fadeUp 0.6s 1.1s forwards;
@@ -115,7 +110,7 @@
   }
   #enterBtn:hover {
     transform: scale(1.07);
-    box-shadow: 0 0 55px rgba(255, 164, 121, 0.9);
+    box-shadow: 0 0 55px rgba(241, 91, 152, 0.8);
   }
   @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
 
@@ -129,58 +124,70 @@
     transition: opacity 0.8s, transform 0.8s;
     position: relative;
   }
+  #content.visible { opacity: 1; transform: translateY(0); }
+
+  /* Фон из палитры */
   #content::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
     background:
-      radial-gradient(circle at 15% 10%, rgba(230, 74, 0, 0.22), transparent 45%),
-      radial-gradient(circle at 85% 20%, rgba(245, 130, 22, 0.16), transparent 45%),
-      radial-gradient(circle at 50% 90%, rgba(253, 208, 80, 0.10), transparent 50%),
-      var(--base);
+      radial-gradient(circle at 12% 12%, rgba(0, 159, 178, 0.45), transparent 45%),
+      radial-gradient(circle at 88% 18%, rgba(241, 91, 152, 0.28), transparent 45%),
+      radial-gradient(circle at 20% 85%, rgba(73, 181, 172, 0.35), transparent 45%),
+      radial-gradient(circle at 82% 85%, rgba(255, 196, 142, 0.25), transparent 45%),
+      linear-gradient(160deg, var(--c1) 0%, var(--bg-deep) 50%, #01243b 100%);
   }
-  #content.visible { opacity: 1; transform: translateY(0); }
 
   .page-title {
     text-align: center;
     font-size: clamp(1.7rem, 4.5vw, 2.8rem);
     font-weight: 900;
     letter-spacing: -0.02em;
-    margin-bottom: 64px;
-    background: linear-gradient(90deg, var(--orange-dark), var(--orange), var(--yellow), var(--cream));
-    background-size: 200% 100%;
+    margin-bottom: 60px;
+    background: linear-gradient(90deg,
+      var(--c5), var(--c7), var(--c8), var(--c10),
+      var(--c12), var(--c14), var(--c4), var(--c3)
+    );
+    background-size: 250% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     animation: shine 5s linear infinite;
-    filter: drop-shadow(0 4px 24px rgba(230, 74, 0, 0.35));
+    filter: drop-shadow(0 4px 24px rgba(0, 159, 178, 0.45));
   }
 
   .category {
-    background: rgba(253, 252, 224, 0.04);
-    border: 1px solid rgba(253, 208, 80, 0.18);
+    background: rgba(2, 74, 115, 0.42);
+    border: 1.5px solid rgba(127, 201, 158, 0.35);
     border-radius: 24px;
-    padding: 32px;
-    margin-bottom: 32px;
+    padding: 30px 32px;
+    margin-bottom: 30px;
     backdrop-filter: blur(12px);
-    transition: border-color 0.3s, box-shadow 0.3s;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
   }
+  .category:nth-child(2) { border-color: rgba(167, 223, 155, 0.4); }
+  .category:nth-child(3) { border-color: rgba(255, 223, 162, 0.4); }
+  .category:nth-child(4) { border-color: rgba(255, 164, 121, 0.45); }
+  .category:nth-child(5) { border-color: rgba(241, 91, 152, 0.45); }
+
   .category:hover {
-    border-color: rgba(245, 130, 22, 0.55);
-    box-shadow: 0 0 42px rgba(230, 74, 0, 0.18);
+    border-color: var(--c9);
+    box-shadow: 0 0 42px rgba(0, 159, 178, 0.3);
   }
 
   .category h2 {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     font-weight: 700;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
     display: flex;
     align-items: center;
     gap: 14px;
-    color: var(--cream);
+    color: var(--c8);
     letter-spacing: -0.01em;
   }
+
   .category h2 .num {
     display: inline-flex;
     align-items: center;
@@ -188,93 +195,84 @@
     width: 42px;
     height: 42px;
     border-radius: 14px;
-    background: linear-gradient(135deg, var(--orange-dark), var(--orange) 55%, var(--yellow));
-    color: var(--base);
+    color: var(--bg-deep);
     font-weight: 900;
     font-size: 1rem;
     flex-shrink: 0;
-    box-shadow: 0 4px 18px rgba(230, 74, 0, 0.35);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
   }
 
-  /* === ВАРИАНТЫ-КАРТИНКИ === */
+  /* Градиенты для номеров категорий из палитры */
+  .category:nth-child(2) .num { background: linear-gradient(135deg, var(--c2), var(--c4) 60%, var(--c6)); }
+  .category:nth-child(3) .num { background: linear-gradient(135deg, var(--c4), var(--c6) 55%, var(--c8)); }
+  .category:nth-child(4) .num { background: linear-gradient(135deg, var(--c7), var(--c9) 55%, var(--c10)); }
+  .category:nth-child(5) .num { background: linear-gradient(135deg, var(--c10), var(--c12) 55%, var(--c13)); }
+  .category:nth-child(6) .num { background: linear-gradient(135deg, var(--c12), var(--c13) 55%, var(--c14)); }
+
+  /* === ТЕКСТОВЫЕ ВАРИАНТЫ === */
   .variants {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
   }
 
   .variant {
     position: relative;
-    border-radius: 18px;
-    overflow: hidden;
-    background: rgba(18, 0, 61, 0.65);
-    border: 1px solid rgba(253, 208, 80, 0.16);
-    cursor: pointer;
-    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-    aspect-ratio: 1 / 1;
-  }
-  .variant:hover {
-    transform: translateY(-5px) scale(1.02);
-    border-color: var(--yellow);
-    box-shadow: 0 0 32px rgba(245, 130, 22, 0.35);
-  }
-
-  .variant img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s;
-  }
-  .variant:hover img { transform: scale(1.08); }
-
-  .variant .caption {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    padding: 12px 14px;
-    background: linear-gradient(to top, rgba(18, 0, 61, 0.95), transparent);
-    color: var(--cream);
-    font-size: 0.9rem;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(255, 247, 183, 0.06);
+    border: 1px solid rgba(255, 247, 183, 0.18);
+    color: var(--c8);
+    font-size: 1rem;
     font-weight: 700;
-    text-align: center;
-  }
-
-  .variant .placeholder {
-    width: 100%; height: 100%;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s, color 0.2s;
+    user-select: none;
     display: flex;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    font-size: 0.85rem;
-    color: rgba(253, 252, 224, 0.55);
-    font-style: italic;
-    padding: 14px;
-    background:
-      repeating-linear-gradient(45deg, #170547 0 10px, #12003d 10px 20px);
+    gap: 10px;
   }
 
-  /* === ЛАЙТБОКС === */
-  #lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 999;
-    background: rgba(18, 0, 61, 0.94);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    cursor: zoom-out;
-    animation: fadeIn 0.25s;
+  .variant::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c4);
+    flex-shrink: 0;
+    transition: transform 0.2s, background 0.2s;
   }
-  #lightbox.active { display: flex; }
-  #lightbox img {
-    max-width: 95%;
-    max-height: 95%;
-    border-radius: 14px;
-    border: 2px solid var(--yellow);
-    box-shadow: 0 0 70px rgba(245, 130, 22, 0.45);
+
+  .category:nth-child(3) .variant::before { background: var(--c6); }
+  .category:nth-child(4) .variant::before { background: var(--c8); }
+  .category:nth-child(5) .variant::before { background: var(--c10); }
+  .category:nth-child(6) .variant::before { background: var(--c13); }
+
+  .variant:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 247, 183, 0.14);
+    border-color: var(--c9);
+    box-shadow: 0 6px 24px rgba(0, 159, 178, 0.35);
+    color: #fff;
   }
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .variant:hover::before {
+    transform: scale(1.4);
+    background: var(--c14);
+  }
+
+  .variant.selected {
+    background: linear-gradient(135deg, rgba(73, 181, 172, 0.35), rgba(241, 91, 152, 0.35));
+    border-color: var(--c8);
+    color: #fff;
+    box-shadow: 0 0 24px rgba(255, 223, 162, 0.45);
+  }
+
+  .variant.selected::before {
+    background: var(--c8);
+    transform: scale(1.4);
+  }
 </style>
 </head>
 <body>
@@ -283,110 +281,76 @@
 <div id="intro">
   <canvas id="fireworks"></canvas>
   <h1 class="intro-title">🎄 С Новым годом!!! 🎄</h1>
-  <button id="enterBtn">Нажми чтобы заглянуть...</button>
+  <button id="enterBtn">Открыть подарок ✨</button>
 </div>
 
 <!-- ===== ОСНОВНОЙ САЙТ ===== -->
 <main id="content">
   <h1 class="page-title">🎁 Итоги года 🎁</h1>
 
+  <!-- 1. Мемы -->
   <section class="category">
-    <h2><span class="num">1</span> Мем года</h2>
+    <h2><span class="num">1</span> Мемы — Мем года</h2>
     <div class="variants">
-      <div class="variant">
-        <img src="images/mem-1.jpg" alt="Вариант 1"
-             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/mem-1.jpg</div>'">
-        <!-- <div class="caption">Подпись</div> -->
-      </div>
-      <div class="variant">
-        <img src="images/mem-2.jpg" alt="Вариант 2"
-             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/mem-2.jpg</div>'">
-      </div>
-      <div class="variant">
-        <img src="images/mem-3.jpg" alt="Вариант 3"
-             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/mem-3.jpg</div>'">
-      </div>
+      <div class="variant">рука-лицо.</div>
+      <div class="variant">убери "что".</div>
+      <div class="variant">пуповина.</div>
+      <div class="variant">Я ТАК И СКАЗАЛ.</div>
+      <div class="variant">Рома и Дима целуются.</div>
     </div>
   </section>
 
+  <!-- 2. Конфликт -->
   <section class="category">
     <h2><span class="num">2</span> Конфликт года</h2>
     <div class="variants">
-      <div class="variant">
-        <img src="images/conflict-1.jpg" alt="Вариант 1"
-             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/conflict-1.jpg</div>'">
-      </div>
-      <div class="variant">
-        <img src="images/conflict-2.jpg" alt="Вариант 2"
-             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/conflict-2.jpg</div>'">
-      </div>
-      <div class="variant">
-        <img src="images/conflict-3.jpg" alt="Вариант 3"
-             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/conflict-3.jpg</div>'">
-      </div>
+      <div class="variant">"Дура" Аня, Рома.</div>
+      <div class="variant">"Падение Оптимуса".</div>
+      <div class="variant">"Подслушено" Маша, все.</div>
+      <div class="variant">"Это не смешно" Аня, Дима.</div>
+      <div class="variant">"Давай прекратим общение" Аня, Софа.</div>
     </div>
   </section>
 
+  <!-- 3. Слова со смыслом -->
   <section class="category">
-    <h2><span class="num">3</span> Лучшая ночевка эвэр</h2>
+    <h2><span class="num">3</span> Слова со смыслом — Самое тупое слово</h2>
     <div class="variants">
-      <div class="variant">
-        <img src="images/sleep-1.jpg" alt="Вариант 1"
-             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/sleep-1.jpg</div>'">
-      </div>
-      <div class="variant">
-        <img src="images/sleep-2.jpg" alt="Вариант 2"
-             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/sleep-2.jpg</div>'">
-      </div>
-      <div class="variant">
-        <img src="images/sleep-3.jpg" alt="Вариант 3"
-             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/sleep-3.jpg</div>'">
-      </div>
+      <div class="variant">Собакасусами.</div>
+      <div class="variant">Всюсь.</div>
+      <div class="variant">Шапки*.</div>
+      <div class="variant">"Соня".</div>
+      <div class="variant">Денис.</div>
     </div>
   </section>
 
+  <!-- 4. Ночёвка -->
   <section class="category">
-    <h2><span class="num">4</span> Самое тупое слово</h2>
+    <h2><span class="num">4</span> Ночёвка — Лучшая ночевка эвэр</h2>
     <div class="variants">
-      <div class="variant">
-        <img src="images/word-1.jpg" alt="Вариант 1"
-             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/word-1.jpg</div>'">
-      </div>
-      <div class="variant">
-        <img src="images/word-2.jpg" alt="Вариант 2"
-             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/word-2.jpg</div>'">
-      </div>
-      <div class="variant">
-        <img src="images/word-3.jpg" alt="Вариант 3"
-             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/word-3.jpg</div>'">
-      </div>
+      <div class="variant">С Алинкой.</div>
+      <div class="variant">Играли в энимал хоспитал.</div>
+      <div class="variant">"Модный приговор".</div>
+      <div class="variant">Подготовка к хэллоуни.</div>
+      <div class="variant">Все.</div>
     </div>
   </section>
 
+  <!-- 5. Стримеры -->
   <section class="category">
-    <h2><span class="num">5</span> Мой любимый стример</h2>
+    <h2><span class="num">5</span> Стримеры — Мой любимый стример</h2>
     <div class="variants">
-      <div class="variant">
-        <img src="images/streamer-1.jpg" alt="Вариант 1"
-             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/streamer-1.jpg</div>'">
-      </div>
-      <div class="variant">
-        <img src="images/streamer-2.jpg" alt="Вариант 2"
-             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/streamer-2.jpg</div>'">
-      </div>
-      <div class="variant">
-        <img src="images/streamer-3.jpg" alt="Вариант 3"
-             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/streamer-3.jpg</div>'">
-      </div>
+      <div class="variant">deep inc.</div>
+      <div class="variant">JojoHF.</div>
+      <div class="variant">Яндексишкин.</div>
+      <div class="variant">DK.</div>
+      <div class="variant">Твоя мама.</div>
     </div>
   </section>
 </main>
 
-<!-- ===== ЛАЙТБОКС ===== -->
-<div id="lightbox"><img id="lightboxImg" src="" alt=""></div>
-
 <script>
-/* ===== САЛЮТ (цвета с первой картинки) ===== */
+/* ===== САЛЮТ (цвета палитры) ===== */
 const canvas = document.getElementById('fireworks');
 const ctx = canvas.getContext('2d');
 let particles = [];
@@ -427,7 +391,7 @@ function spawnFirework() {
 
 let lastSpawn = 0;
 function loop(t) {
-  ctx.fillStyle = 'rgba(7, 11, 36, 0.18)';
+  ctx.fillStyle = 'rgba(1, 54, 86, 0.18)';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   if (t - lastSpawn > 450) {
@@ -475,23 +439,11 @@ document.getElementById('enterBtn').addEventListener('click', () => {
   window.scrollTo({ top: 0 });
 });
 
-/* ===== ЛАЙТБОКС ===== */
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightboxImg');
-
-document.querySelectorAll('.variant').forEach(card => {
-  card.addEventListener('click', () => {
-    const img = card.querySelector('img');
-    if (!img) return;
-    lightboxImg.src = img.src;
-    lightbox.classList.add('active');
+/* ===== ВЫБОР ВАРИАНТОВ (клик подсвечивает) ===== */
+document.querySelectorAll('.variant').forEach(item => {
+  item.addEventListener('click', () => {
+    item.classList.toggle('selected');
   });
-});
-lightbox.addEventListener('click', () => {
-  lightbox.classList.remove('active');
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') lightbox.classList.remove('active');
 });
 </script>
 </body>
