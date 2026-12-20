@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым годом!</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #0a0e27;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  /* === ЗАСТАВКА === */
+  #intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #1a1f3a 0%, #0a0e27 100%);
+    transition: opacity 0.8s ease;
+  }
+  #intro.hidden { opacity: 0; pointer-events: none; }
+
+  #fireworks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .intro-title {
+    position: relative;
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    font-weight: 900;
+    text-align: center;
+    background: linear-gradient(90deg, #ff2e63, #ffd700, #00e5ff, #ff2e63);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 60px rgba(255, 200, 50, 0.5);
+    padding: 0 20px;
+    opacity: 0;
+    transform: scale(0.7);
+    animation: popIn 0.8s 0.2s forwards, shine 3s linear infinite;
+  }
+  @keyframes popIn { to { opacity: 1; transform: scale(1); } }
+  @keyframes shine {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  #enterBtn {
+    position: relative;
+    margin-top: 40px;
+    padding: 16px 48px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #0a0e27;
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.6s 1.2s forwards;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  #enterBtn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.9);
+  }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+  /* === ОСНОВНОЙ САЙТ === */
+  #content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  #content.visible { opacity: 1; transform: translateY(0); }
+
+  .page-title {
+    text-align: center;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    margin-bottom: 60px;
+    background: linear-gradient(90deg, #ff2e63, #ffd700, #00e5ff);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+  }
+
+  .category {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 32px;
+    margin-bottom: 32px;
+    backdrop-filter: blur(10px);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .category:hover {
+    border-color: rgba(255, 215, 0, 0.4);
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.1);
+  }
+
+  .category h2 {
+    font-size: 1.6rem;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .category h2 .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff2e63, #ffd700);
+    color: #0a0e27;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  /* === ВАРИАНТЫ-КАРТИНКИ === */
+  .variants {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .variant {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    aspect-ratio: 1 / 1;
+  }
+  .variant:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: rgba(255, 215, 0, 0.7);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.25);
+  }
+
+  .variant img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+  }
+  .variant:hover img { transform: scale(1.08); }
+
+  /* Подпись под картинкой (опционально) */
+  .variant .caption {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 10px 14px;
+    background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Если картинка ещё не вставлена — показываем заглушку */
+  .variant .placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #888;
+    font-style: italic;
+    padding: 12px;
+    background:
+      repeating-linear-gradient(45deg, #1a1f3a 0 10px, #151a30 10px 20px);
+  }
+
+  /* === ЛАЙТБОКС === */
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0,0,0,0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: zoom-out;
+    animation: fadeIn 0.25s;
+  }
+  #lightbox.active { display: flex; }
+  #lightbox img {
+    max-width: 95%;
+    max-height: 95%;
+    border-radius: 12px;
+    box-shadow: 0 0 60px rgba(255, 215, 0, 0.3);
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+</style>
+</head>
+<body>
+
+<!-- ===== ЗАСТАВКА С САЛЮТОМ ===== -->
+<div id="intro">
+  <canvas id="fireworks"></canvas>
+  <h1 class="intro-title">🎄 С Новым годом!!! 🎄</h1>
+  <button id="enterBtn">Открыть подарок ✨</button>
+</div>
+
+<!-- ===== ОСНОВНОЙ САЙТ ===== -->
+<main id="content">
+  <h1 class="page-title">🎁 Итоги года 🎁</h1>
+
+  <section class="category">
+    <h2><span class="num">1</span> Мем года</h2>
+    <div class="variants">
+      <!-- ВСТАВЬ КАРТИНКИ СЮДА: замени src="..." на путь к картинке -->
+      <div class="variant">
+        <img src="images/mem-1.jpg" alt="Вариант 1"
+             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/mem-1.jpg</div>'">
+        <!-- <div class="caption">Подпись (необязательно)</div> -->
+      </div>
+      <div class="variant">
+        <img src="images/mem-2.jpg" alt="Вариант 2"
+             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/mem-2.jpg</div>'">
+      </div>
+      <div class="variant">
+        <img src="images/mem-3.jpg" alt="Вариант 3"
+             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/mem-3.jpg</div>'">
+      </div>
+    </div>
+  </section>
+
+  <section class="category">
+    <h2><span class="num">2</span> Конфликт года</h2>
+    <div class="variants">
+      <div class="variant">
+        <img src="images/conflict-1.jpg" alt="Вариант 1"
+             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/conflict-1.jpg</div>'">
+      </div>
+      <div class="variant">
+        <img src="images/conflict-2.jpg" alt="Вариант 2"
+             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/conflict-2.jpg</div>'">
+      </div>
+      <div class="variant">
+        <img src="images/conflict-3.jpg" alt="Вариант 3"
+             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/conflict-3.jpg</div>'">
+      </div>
+    </div>
+  </section>
+
+  <section class="category">
+    <h2><span class="num">3</span> Лучшая ночевка эвэр</h2>
+    <div class="variants">
+      <div class="variant">
+        <img src="images/sleep-1.jpg" alt="Вариант 1"
+             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/sleep-1.jpg</div>'">
+      </div>
+      <div class="variant">
+        <img src="images/sleep-2.jpg" alt="Вариант 2"
+             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/sleep-2.jpg</div>'">
+      </div>
+      <div class="variant">
+        <img src="images/sleep-3.jpg" alt="Вариант 3"
+             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/sleep-3.jpg</div>'">
+      </div>
+    </div>
+  </section>
+
+  <section class="category">
+    <h2><span class="num">4</span> Самое тупое слово</h2>
+    <div class="variants">
+      <div class="variant">
+        <img src="images/word-1.jpg" alt="Вариант 1"
+             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/word-1.jpg</div>'">
+      </div>
+      <div class="variant">
+        <img src="images/word-2.jpg" alt="Вариант 2"
+             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/word-2.jpg</div>'">
+      </div>
+      <div class="variant">
+        <img src="images/word-3.jpg" alt="Вариант 3"
+             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/word-3.jpg</div>'">
+      </div>
+    </div>
+  </section>
+
+  <section class="category">
+    <h2><span class="num">5</span> Мой любимый стример</h2>
+    <div class="variants">
+      <div class="variant">
+        <img src="images/streamer-1.jpg" alt="Вариант 1"
+             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/streamer-1.jpg</div>'">
+      </div>
+      <div class="variant">
+        <img src="images/streamer-2.jpg" alt="Вариант 2"
+             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/streamer-2.jpg</div>'">
+      </div>
+      <div class="variant">
+        <img src="images/streamer-3.jpg" alt="Вариант 3"
+             onerror="this.outerHTML='<div class=&quot;placeholder&quot;>Вставь картинку:<br>images/streamer-3.jpg</div>'">
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== ЛАЙТБОКС ===== -->
+<div id="lightbox"><img id="lightboxImg" src="" alt=""></div>
+
+<script>
+/* ===== САЛЮТ ===== */
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let rafId;
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const colors = ['#ff2e63','#ffd700','#00e5ff','#7cff6b','#ff8a00','#c77dff','#ff4d9d'];
+
+function spawnFirework() {
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height * 0.6 + 20;
+  const color = colors[Math.floor(Math.random() * colors.length)];
+  const count = 60 + Math.floor(Math.random() * 40);
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count;
+    const speed = 2 + Math.random() * 4;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1,
+      decay: 0.012 + Math.random() * 0.012,
+      color,
+      size: 2 + Math.random() * 2
+    });
+  }
+}
+
+let lastSpawn = 0;
+function loop(t) {
+  ctx.fillStyle = 'rgba(10, 14, 39, 0.18)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  if (t - lastSpawn > 450) {
+    spawnFirework();
+    if (Math.random() > 0.5) spawnFirework();
+    lastSpawn = t;
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.045;
+    p.vx *= 0.99;
+    p.vy *= 0.99;
+    p.life -= p.decay;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+
+    ctx.globalAlpha = p.life;
+    ctx.fillStyle = p.color;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  ctx.shadowBlur = 0;
+
+  rafId = requestAnimationFrame(loop);
+}
+rafId = requestAnimationFrame(loop);
+
+setTimeout(() => { spawnFirework(); spawnFirework(); }, 100);
+
+/* ===== ПЕРЕХОД НА САЙТ ===== */
+document.getElementById('enterBtn').addEventListener('click', () => {
+  const intro = document.getElementById('intro');
+  intro.classList.add('hidden');
+  document.getElementById('content').classList.add('visible');
+  setTimeout(() => {
+    intro.style.display = 'none';
+    cancelAnimationFrame(rafId);
+  }, 800);
+  window.scrollTo({ top: 0 });
+});
+
+/* ===== ЛАЙТБОКС ПО КЛИКУ НА КАРТИНКУ ===== */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+
+document.querySelectorAll('.variant').forEach(card => {
+  card.addEventListener('click', (e) => {
+    const img = card.querySelector('img');
+    if (!img) return; // если это заглушка — ничего не делаем
+    lightboxImg.src = img.src;
+    lightbox.classList.add('active');
+  });
+});
+lightbox.addEventListener('click', () => {
+  lightbox.classList.remove('active');
+});
+
+/* Закрытие лайтбокса по Esc */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') lightbox.classList.remove('active');
+});
+</script>
+</body>
+</html>
